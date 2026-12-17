@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>李恒林 · 品牌视觉设计主管</title>
+<meta name="description" content="李恒林｜8年+视觉设计经验，品牌视觉设计主管，擅长跨境电商视觉、品牌VI、3D渲染与影像。">
+<meta name="theme-color" content="#0E0F13">
+<style>
+  :root {
+    --bg: #0E0F13; --bg2: #15161C; --card: #1A1B22; --line: #2A2C35;
+    --text: #E8E9EE; --muted: #8D909B; --accent: #F4A73A; --accent2: #FF6B3D;
+    --font: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
+
+  /* 进度条 + 导航 */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, backdrop-filter .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  nav.solid { background: rgba(14,15,19,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; letter-spacing: 2px; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; color: var(--muted); }
+  nav ul a { transition: color .2s; }
+  nav ul a:hover, nav ul a.on { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; border: 0; font-family: inherit; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #1A1208; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(244,167,58,.6); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.02); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 96px 0 64px; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; pointer-events: none; }
+  .orb.a { width: 520px; height: 520px; background: radial-gradient(circle, #F4A73A 0%, transparent 70%); top: -140px; right: -120px; animation: float 14s ease-in-out infinite; }
+  .orb.b { width: 420px; height: 420px; background: radial-gradient(circle, #5B4BFF 0%, transparent 70%); bottom: -160px; left: -120px; opacity: .35; animation: float 18s ease-in-out infinite reverse; }
+  @keyframes float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px,40px) scale(1.08); } }
+  .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; opacity: .25; mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%); }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.02); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+  h1 { font-size: clamp(52px, 9vw, 112px); line-height: 1.02; letter-spacing: 4px; font-weight: 800; margin: 22px 0 14px; }
+  h1 .grad { background: linear-gradient(135deg, #fff 30%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { font-size: clamp(18px, 2.4vw, 26px); font-weight: 600; min-height: 1.6em; }
+  .role .typed { color: var(--accent); border-right: 2px solid var(--accent); padding-right: 4px; animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { border-color: transparent; } }
+  .intro { margin-top: 18px; color: var(--muted); max-width: 560px; font-size: 16px; }
+  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .portrait { position: relative; justify-self: end; width: min(380px, 100%); }
+  .portrait .frame { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; border: 1px solid var(--line); transform: rotate(2deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .portrait:hover .frame { transform: rotate(0) scale(1.02); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1) contrast(1.05); }
+  .portrait .badge { position: absolute; left: -24px; bottom: 32px; background: rgba(26,27,34,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; font-size: 13px; color: var(--muted); }
+  .portrait .badge b { display: block; font-size: 26px; color: var(--text); line-height: 1.2; }
+  .scroll-hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); font-size: 12px; color: var(--muted); letter-spacing: 3px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scroll-hint::after { content: ""; width: 1px; height: 36px; background: linear-gradient(var(--accent), transparent); animation: drop 2s infinite; }
+  @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* 通用区块 */
+  section { padding: 110px 0; position: relative; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  .sec-head .no { font-size: 13px; color: var(--accent); letter-spacing: 3px; font-weight: 600; }
+  h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.2; font-weight: 800; margin-top: 8px; }
+  .sec-head p { color: var(--muted); max-width: 420px; }
+
+  /* 数据 */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 34px 28px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat .n { font-size: clamp(40px, 5vw, 60px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .n small { font-size: 18px; font-weight: 600; color: var(--accent); margin-left: 4px; }
+  .stat .l { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+  /* 优势卡片 */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { position: relative; padding: 34px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: transform .35s, border-color .35s; }
+  .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(244,167,58,.14), transparent 50%); opacity: 0; transition: opacity .35s; }
+  .card:hover { transform: translateY(-4px); border-color: #3A3C46; }
+  .card:hover::before { opacity: 1; }
+  .card .idx { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: 2px; }
+  .card h3 { font-size: 22px; margin: 14px 0 10px; }
+  .card p { color: var(--muted); font-size: 15px; position: relative; }
+
+  /* 时间线 */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .timeline .fill { position: absolute; left: 7px; top: 8px; width: 2px; height: 0; background: linear-gradient(var(--accent), var(--accent2)); transition: height .2s linear; }
+  .job { position: relative; padding: 0 0 48px; }
+  .job::before { content: ""; position: absolute; left: -36px; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: border-color .4s, background .4s; }
+  .job.in::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 6px rgba(244,167,58,.15); }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .job h3 { font-size: 22px; }
+  .job .date { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .job .pos { color: var(--accent); font-size: 15px; font-weight: 600; margin: 4px 0 14px; }
+  .job ul { list-style: none; display: grid; gap: 10px; }
+  .job li { position: relative; padding-left: 18px; color: #C5C7CF; font-size: 15px; }
+  .job li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .job li b { color: var(--text); }
+  .job.early .rows { display: grid; gap: 6px; color: #C5C7CF; }
+  .job.early .rows div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  /* 技能 */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .skill { padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .skill .k { font-size: 13px; color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+  .skill .v { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .skill .v span { font-size: 14px; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .tags span { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); color: #C5C7CF; font-size: 14px; transition: all .25s; }
+  .tags span:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* 联系 */
+  .contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .contact .big { padding: 48px; border-radius: 24px; background: linear-gradient(135deg, #1E1A14, #1A1B22 60%); border: 1px solid var(--line); position: relative; overflow: hidden; }
+  .contact .big h2 { font-size: clamp(30px, 4vw, 44px); }
+  .contact .big p { color: var(--muted); margin: 14px 0 28px; }
+  .contact .rows { display: grid; gap: 14px; margin-bottom: 30px; }
+  .contact .rows a, .contact .rows div { display: flex; gap: 16px; font-size: 16px; }
+  .contact .rows .t { color: var(--muted); width: 56px; flex: none; }
+  .contact .rows a:hover { color: var(--accent); }
+  .qr { padding: 36px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; }
+  .qr img { width: 200px; border-radius: 12px; }
+  .qr p { color: var(--muted); font-size: 14px; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 13px; text-align: center; border-top: 1px solid var(--line); }
+
+  .ph { background: rgba(255,214,107,.16); color: #FFD66B; padding: 0 6px; border-radius: 4px; font-weight: 600; }
+
+  /* 进场动画 */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { justify-self: start; width: min(300px, 80%); order: -1; }
+    .portrait .badge { left: auto; right: -20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .cards, .contact { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 80px 0; }
+    .scroll-hint { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 36px); }
+    .skills { grid-template-columns: 1fr; }
+    .stat { padding: 24px 16px; }
+    .card, .contact .big { padding: 28px; }
+    nav .btn { padding: 8px 14px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">LI<span>.</span>HENGLIN</a>
+    <ul>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <a class="btn btn-primary" href="resume.pdf" download="李恒林-品牌视觉设计主管-简历.pdf">下载简历</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv"><i class="dot"></i>正在看机会 · 广州</span>
+      <h1 class="rv" style="--d:.1s"><span class="grad">李恒林</span></h1>
+      <div class="role rv" style="--d:.2s">品牌视觉设计主管 · <span class="typed" id="typed">电商视觉</span></div>
+      <p class="intro rv" style="--d:.3s">8 年+ 视觉设计经验，2020 年起担任设计主管。从品牌 VI、跨境电商视觉到 3D 渲染与影像拍摄，能把产品卖点变成看得见的视觉语言，并一路跟到落地。</p>
+      <div class="cta rv" style="--d:.4s">
+        <a class="btn btn-primary" href="https://lhl-wuyouxi.com/" target="_blank" rel="noopener">查看作品集 ↗</a>
+        <a class="btn btn-ghost" href="#contact">联系我</a>
+      </div>
+    </div>
+    <div class="portrait rv" style="--d:.25s">
+      <div class="frame"><img src="photo.png" alt="李恒林"></div>
+      <div class="badge"><b>11 年</b>工作经验 · 设计 8 年+</div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><div class="n"><span data-count="8">0</span><small>年+</small></div><div class="l">视觉设计经验</div></div>
+      <div class="stat"><div class="n"><span data-count="2020">0</span><small>起</small></div><div class="l">担任设计主管</div></div>
+      <div class="stat"><div class="n"><span data-count="6">0</span><small>大领域</small></div><div class="l">品牌 · 电商 · 包装 · 3D · 影像 · 会展</div></div>
+      <div class="stat"><div class="n"><span data-count="3">0</span><small>年</small></div><div class="l">网络 / 硬件工程背景</div></div>
+    </div>
+
+    <div class="sec-head" style="margin-top:110px">
+      <div><div class="no rv">01 / HIGHLIGHTS</div><h2 class="rv" style="--d:.1s">个人优势</h2></div>
+      <p class="rv" style="--d:.2s">不只是会用软件，而是能从商业目标出发，把视觉做成生产力。</p>
+    </div>
+    <div class="cards">
+      <div class="card rv"><div class="idx">01</div><h3>跨境电商视觉</h3><p>熟悉亚马逊主图、A+ 页面等平台视觉规范，擅长提炼产品核心卖点，并转化为直观、有吸引力的视觉表达。</p></div>
+      <div class="card rv" style="--d:.1s"><div class="idx">02</div><h3>品牌体系建设</h3><p>能够搭建并维护品牌 VI 规范，统一线上线下多触点的品牌形象，保证对外视觉输出的一致性。</p></div>
+      <div class="card rv"><div class="idx">03</div><h3>3D + 影像一体化</h3><p>精通 C4D / Blender / KeyShot 产品渲染与场景搭建，具备产品拍摄、摄影指导与视频后期能力，可独立交付图片 + 视频全套视觉资产。</p></div>
+      <div class="card rv" style="--d:.1s"><div class="idx">04</div><h3>懂产品的设计师</h3><p>有 3 年网络 / 硬件工程经历，理解电子产品的结构与功能，能准确表现 3C 产品卖点，与研发、产品团队沟通高效。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="no rv">02 / EXPERIENCE</div><h2 class="rv" style="--d:.1s">工作经历</h2></div>
+      <p class="rv" style="--d:.2s">2018 年转型视觉设计至今，连续服务电子科技与消费品品牌。</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="fill" id="fill"></div>
+
+      <div class="job rv">
+        <div class="job-head"><h3>广州康美森电子科技有限公司</h3><span class="date">2021.05 – 至今</span></div>
+        <div class="pos">平面设计主管 / 3D 渲染师</div>
+        <ul>
+          <li><b>电商视觉：</b>负责公司亚马逊店铺产品主图、A+ 页面及详情视觉，累计完成多品类 SKU 的设计与渲染，提升产品视觉竞争力。</li>
+          <li><b>3D 渲染：</b>负责产品建模、材质与场景渲染，输出电商及宣传用产品效果图，支持新品上架与推广。</li>
+          <li><b>品牌建设：</b>执行企业 LOGO、VI、画册等品牌设计及平面宣传品版面编排，增强品牌识别度。</li>
+          <li><b>影像与活动：</b>参与产品拍摄及后期剪辑；负责会展、年会等活动的整体布局、灯光舞美与气氛模拟，以及海报、年会电影、宣传喷画等推广物料。</li>
+          <li><b>团队管理：</b>带领设计团队，负责需求排期、设计审核与出稿规范；持续跟踪流行趋势，及时调整设计方向。</li>
+        </ul>
+      </div>
+
+      <div class="job rv">
+        <div class="job-head"><h3>广州市兰士顿电子科技有限公司</h3><span class="date">2020.04 – 2021.04</span></div>
+        <div class="pos">平面设计师 / 设计主管</div>
+        <ul>
+          <li>负责公司品牌及产品视觉设计，兼任设计主管，统筹设计需求与出稿质量。</li>
+        </ul>
+      </div>
+
+      <div class="job rv">
+        <div class="job-head"><h3>广州市淳盈香薰有限公司</h3><span class="date">2018.04 – 2020.03</span></div>
+        <div class="pos">平面设计师 / 包装设计师</div>
+        <ul>
+          <li>负责香薰产品系列包装设计，并跟进打样与印刷落地。</li>
+          <li>负责品牌宣传物料、画册等平面设计，保持品牌视觉风格统一。</li>
+        </ul>
+      </div>
+
+      <div class="job early rv" style="padding-bottom:0">
+        <div class="job-head"><h3>早期经历（技术岗）</h3><span class="date">2015.07 – 2018.04</span></div>
+        <div class="rows" style="margin-top:12px">
+          <div><span>广州市润沁教育科技有限公司 · 网络工程师</span><span class="date">2016.05 – 2018.04</span></div>
+          <div><span>广州移讯网络科技有限公司 · 硬件工程师</span><span class="date">2015.07 – 2016.04</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="no rv">03 / SKILLS</div><h2 class="rv" style="--d:.1s">专业技能</h2></div>
+      <p class="rv" style="--d:.2s">平面、3D、视频、影像四条线，一人覆盖完整的视觉生产链路。</p>
+    </div>
+    <div class="skills">
+      <div class="skill rv"><div class="k">平面 / 品牌</div><div class="v"><span>Photoshop</span><span>Illustrator</span><span>CorelDRAW</span></div></div>
+      <div class="skill rv" style="--d:.08s"><div class="k">3D 建模 / 渲染</div><div class="v"><span>Cinema 4D</span><span>Blender</span><span>Rhino</span><span>KeyShot</span></div></div>
+      <div class="skill rv" style="--d:.16s"><div class="k">视频 / 动效</div><div class="v"><span>Premiere</span><span>After Effects</span></div></div>
+      <div class="skill rv" style="--d:.24s"><div class="k">影像</div><div class="v"><span>产品拍摄</span><span>摄影指导</span><span>后期剪辑</span></div></div>
+    </div>
+    <div class="tags rv">
+      <span>品牌 VI</span><span>电商视觉</span><span>亚马逊 A+</span><span>包装设计</span><span>Logo 设计</span><span>画册设计</span><span>产品渲染</span><span>展会设计</span><span>摄影剪辑</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="big rv">
+      <div class="no" style="color:var(--accent);font-size:13px;letter-spacing:3px;font-weight:600">04 / CONTACT</div>
+      <h2 style="margin-top:8px">期待与你聊聊</h2>
+      <p>求职意向：品牌视觉设计主管 / 电商视觉设计主管 / 资深平面设计师 · 广州</p>
+      <div class="rows">
+        <a href="mailto:lihenlin@gmail.com"><span class="t">邮箱</span>lihenlin@gmail.com</a>
+        <a href="https://lhl-wuyouxi.com/" target="_blank" rel="noopener"><span class="t">作品集</span>lhl-wuyouxi.com ↗</a>
+      </div>
+      <div class="cta" style="margin-top:0">
+        <a class="btn btn-primary" href="mailto:lihenlin@gmail.com?subject=%E5%85%B3%E4%BA%8E%E8%81%8C%E4%BD%8D%E6%B2%9F%E9%80%9A">发送邮件</a>
+        <a class="btn btn-ghost" href="resume.pdf" download="李恒林-品牌视觉设计主管-简历.pdf">下载 PDF 简历</a>
+      </div>
+    </div>
+    <div class="qr rv" style="--d:.1s">
+      <img src="qr.png" alt="微信二维码">
+      <p>微信扫一扫，加我为好友</p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 李恒林 · Brand Visual Designer</footer>
+
+<script>
+  // 进场动画
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // 数字滚动
+  const cio = new IntersectionObserver((es) => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, start = end > 1000 ? end - 30 : 0, t0 = performance.now(), dur = 1400;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / dur), v = Math.round(start + (end - start) * (1 - Math.pow(1 - p, 3))); el.textContent = v; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); cio.unobserve(el);
+  }), { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+  // 打字机效果
+  const words = ['电商视觉', '品牌 VI', '3D 渲染', '影像拍摄', '团队管理'];
+  const typed = document.getElementById('typed');
+  let wi = 0, ci = words[0].length, del = true;
+  (function loop() {
+    const w = words[wi];
+    if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
+    else { ci++; if (ci >= words[wi].length) { del = true; typed.textContent = words[wi]; return setTimeout(loop, 1800); } }
+    typed.textContent = words[wi].slice(0, Math.max(ci, 0)) || '\u200b';
+    setTimeout(loop, del ? 70 : 130);
+  })();
+
+  // 卡片光斑跟随
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', (e) => {
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  // 滚动：进度条、导航背景、时间线、当前菜单
+  const nav = document.getElementById('nav'), bar = document.getElementById('progress'), tl = document.getElementById('timeline'), fill = document.getElementById('fill');
+  const links = [...document.querySelectorAll('nav ul a')];
+  function onScroll() {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+    nav.classList.toggle('solid', y > 40);
+    const r = tl.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+    fill.style.height = (p * (r.height - 16)) + 'px';
+    let cur = ''; document.querySelectorAll('section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = s.id; });
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+</body>
+</html>
